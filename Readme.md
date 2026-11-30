@@ -175,8 +175,6 @@ Wandering-Kettle/
 
 ---
 
-## Installation and Setup
-
 ### Prerequisites
 
 - Python 3.11 or newer
@@ -184,27 +182,3 @@ Wandering-Kettle/
 - Git
 - Sufficient RAM and disk space for the local LLM
 
-### 1. Clone the Repository
-
-```bash
-git clone <your-repository-url>
-cd Wandering-Kettle
-```
-
-### 2. Start Docker Containers
-
-Make sure Docker Desktop is running.
-
-```bash
-docker compose up -d --build
-```
-
-### 3. Download the Local LLM
-
-Download the Qwen3 1.7B model inside the Ollama container:
-
-```bash
-docker compose exec ollama ollama pull qwen3:1.7b
-```
-
-###
