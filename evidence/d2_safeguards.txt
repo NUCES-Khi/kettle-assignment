@@ -1,0 +1,75 @@
+Bytecode compiled 14804 files in 4.16s
+### TEST 1: invalid name, malformed arguments, tool error, repeat, then stop
+
+----- Iteration 1/8 -----
+ACTION : book_table  arguments={}
+OBSERVE: ERROR: unknown tool 'book_table'. Available tools: search, list_documents, get_document
+
+----- Iteration 2/8 -----
+ACTION : search  arguments="not json"
+OBSERVE: ERROR: arguments must be a JSON object
+
+----- Iteration 3/8 -----
+ACTION : get_document  arguments={"wrong": 1}
+OBSERVE: ERROR: bad arguments. missing=['name'] unknown=['wrong'] allowed=['name']
+
+----- Iteration 4/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: allergens.txt
+faq.txt
+hours_access.txt
+menu_drinks.txt
+menu_food.txt
+staff_handbook.txt
+story.txt
+
+----- Iteration 5/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 6/8 -----
+DECIDE : final answer -> stop
+
+### TEST 2: a model that never stops hits the iteration limit
+
+----- Iteration 1/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: allergens.txt
+faq.txt
+hours_access.txt
+menu_drinks.txt
+menu_food.txt
+staff_handbook.txt
+story.txt
+
+----- Iteration 2/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 3/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 4/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 5/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 6/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 7/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+----- Iteration 8/8 -----
+ACTION : list_documents  arguments={}
+OBSERVE: ERROR: you already made this exact call. Use the earlier result, try another query, or answer.
+
+DECIDE : maximum iterations reached -> safe stop
+
+ALL SAFEGUARD TESTS PASSED

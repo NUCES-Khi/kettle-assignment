@@ -1,0 +1,113 @@
+Bytecode compiled 14804 files in 2.76s
+=== Indexing ===
+Documents: /workspace/data/documents
+ChromaDB:  /opt/chroma_db
+
+[1] Reading the text files
+  read: allergens.txt (1618 chars)
+  read: faq.txt (1642 chars)
+  read: hours_access.txt (1277 chars)
+  read: menu_drinks.txt (1397 chars)
+  read: menu_food.txt (1199 chars)
+  read: staff_handbook.txt (1693 chars)
+  read: story.txt (1545 chars)
+  -> 7 files read
+
+[2] Opening ChromaDB
+  dropped the existing collection 'documents'
+  created collection 'documents'
+  embedding model: intfloat/multilingual-e5-small
+
+[3] Indexing
+  allergens.txt: 1618 chars
+  faq.txt: 1642 chars
+  hours_access.txt: 1277 chars
+  menu_drinks.txt: 1397 chars
+  menu_food.txt: 1199 chars
+  staff_handbook.txt: 1693 chars
+  story.txt: 1545 chars
+  35 section chunks stored in 'chunks'
+
+=== Done: 7 documents indexed ===
+
+Question: Which day of the week are you shut?
+  expected: hours_access.txt
+  BEFORE (whole files)
+    0.209  hours_access.txt  (whole file)
+    0.209  menu_food.txt  (whole file)
+    0.216  faq.txt  (whole file)
+    answer found at rank: 1 | context sent: 4118 chars
+  AFTER (section chunks)
+    0.165  hours_access.txt  WHEN WE ARE OPEN
+    0.166  faq.txt  CAN I STAY AND WORK?
+    0.189  faq.txt  DO YOU TAKE RESERVATIONS?
+    answer found at rank: 1 | context sent: 998 chars
+
+Question: How much does a cinnamon roll cost?
+  expected: menu_food.txt
+  BEFORE (whole files)
+    0.187  menu_food.txt  (whole file)
+    0.224  menu_drinks.txt  (whole file)
+    0.225  allergens.txt  (whole file)
+    answer found at rank: 1 | context sent: 4214 chars
+  AFTER (section chunks)
+    0.161  menu_food.txt  PASTRY CASE
+    0.203  menu_food.txt  SANDWICHES
+    0.207  menu_drinks.txt  TEA AND OTHER THINGS
+    answer found at rank: 1 | context sent: 1352 chars
+
+Question: Where can I leave my bicycle?
+  expected: hours_access.txt
+  BEFORE (whole files)
+    0.163  hours_access.txt  (whole file)
+    0.213  story.txt  (whole file)
+    0.232  menu_food.txt  (whole file)
+    answer found at rank: 1 | context sent: 4021 chars
+  AFTER (section chunks)
+    0.150  hours_access.txt  PARKING AND BICYCLES
+    0.176  hours_access.txt  WHERE WE ARE
+    0.178  story.txt  THE NEIGHBOURHOOD
+    answer found at rank: 1 | context sent: 989 chars
+
+Question: Is there a seat for my toddler?
+  expected: faq.txt
+  BEFORE (whole files)
+    0.195  faq.txt  (whole file)
+    0.216  allergens.txt  (whole file)
+    0.217  menu_food.txt  (whole file)
+    answer found at rank: 1 | context sent: 4459 chars
+  AFTER (section chunks)
+    0.147  faq.txt  CHILDREN
+    0.170  faq.txt  CAN I STAY AND WORK?
+    0.180  faq.txt  DO YOU TAKE RESERVATIONS?
+    answer found at rank: 1 | context sent: 696 chars
+
+Question: Where does the cafe's name come from?
+  expected: story.txt
+  BEFORE (whole files)
+    0.227  story.txt  (whole file)
+    0.234  menu_drinks.txt  (whole file)
+    0.262  menu_food.txt  (whole file)
+    answer found at rank: 1 | context sent: 4141 chars
+  AFTER (section chunks)
+    0.203  story.txt  THE NAME
+    0.223  story.txt  THE OWNER
+    0.231  menu_drinks.txt  BREWED COFFEE
+    answer found at rank: 1 | context sent: 1246 chars
+
+Question: A hot beverage that will not keep me awake tonight
+  expected: menu_drinks.txt
+  BEFORE (whole files)
+    0.179  menu_drinks.txt  (whole file)
+    0.189  staff_handbook.txt  (whole file)
+    0.205  story.txt  (whole file)
+    answer found at rank: 1 | context sent: 4635 chars
+  AFTER (section chunks)
+    0.177  menu_drinks.txt  TEA AND OTHER THINGS
+    0.187  menu_drinks.txt  ESPRESSO BAR
+    0.195  allergens.txt  WITHOUT MILK
+    answer found at rank: 1 | context sent: 1443 chars
+
+=== SUMMARY ===
+BEFORE (whole files)     top-1: 6/6  top-3: 6/6  average context: 4264 chars
+AFTER (section chunks)   top-1: 6/6  top-3: 6/6  average context: 1120 chars
